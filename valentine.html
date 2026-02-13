@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #fff5f7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d6d;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #ddd;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ff4d6d;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-600px); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <p>plsplspls hehehe</p>
+
+    <button id="yesBtn">Yes (gae ako n lablab ko si hyu)</button>
+    <button id="noBtn">No 🤨</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    let noCount = 0;
+    let yesSize = 16;
+
+    yesBtn.addEventListener("click", function() {
+        message.innerHTML = "YEHEYYY 🥹💖 I love you bb Happy Valentine’s! hohohohohohooo basic shi";
+        createHearts(50);
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+
+    noBtn.addEventListener("mouseover", function() {
+        noCount++;
+
+        yesSize += 6;
+        yesBtn.style.fontSize = yesSize + "px";
+        yesBtn.style.padding = (10 + noCount * 2) + "px " + (20 + noCount * 4) + "px";
+
+        if (noCount < 4) {
+            noBtn.innerHTML = "No 🤨🤨";
+        } 
+        else if (noCount < 7) {
+            noBtn.innerHTML = "lah weh? 🥺";
+        } 
+        else if (noCount < 10) {
+            noBtn.innerHTML = "loh balakajan 😭";
+        }
+        else {
+            noBtn.innerHTML = "wala na yes na yan 😁";
+        }
+
+        moveButton();
+    });
+
+    function moveButton() {
+    const container = document.querySelector(".container");
+
+    const containerRect = container.getBoundingClientRect();
+
+    const maxX = containerRect.width - noBtn.offsetWidth;
+    const maxY = containerRect.height - noBtn.offsetHeight;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+    function createHearts(amount) {
+        for (let i = 0; i < amount; i++) {
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = window.innerHeight + "px";
+            heart.style.fontSize = (Math.random() * 25 + 10) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
